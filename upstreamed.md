@@ -3,7 +3,7 @@
 Maintained by the fork owner. Never delete entries. Do not record parent-project issue/PR numbers or links here.
 
 ## SVC one-vs-one decision vectorization
-- Status: submitted - awaiting merge (submitted 2026-11-13)
+- Status: merged - re-measured 2026-12-02 (AMD EPYC 7763, 4cls 11.2x, 8cls-linear 20.4x, 8cls-rbf 6.1x wall; CPU -71..91%; predictions match)
 - What: `SVC.forward()` in `hummingbird/ml/operator_converters/_sv_implementations.py` now uses a coefficient
   matrix precomputed in `__init__` (`self.coef`, shape `(n_sv, n_pairs)`) and a single `torch.mm`, instead of a
   Python double loop over class pairs and support vectors. Shared by the sklearn SVC/NuSVC and ONNX-ML SVM converters.
